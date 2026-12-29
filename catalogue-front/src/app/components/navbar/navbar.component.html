@@ -1,0 +1,23 @@
+<nav class="navbar navbar-expand-md navbar-dark bg-primary">
+  <div class="container">
+    <a class="navbar-brand" routerLink="/home"><i class="bi bi-box-seam me-2"></i>Catalogue</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+            aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="menu">
+      <div class="navbar-nav">
+        <a class="nav-link" routerLink="/home" routerLinkActive="active">
+          <i class="bi bi-house me-1"></i>Accueil
+        </a>
+        <a class="nav-link" routerLink="/products" routerLinkActive="active"
+           [routerLinkActiveOptions]="{ exact: true }">
+          <i class="bi bi-list-ul me-1"></i>Produits
+        </a>
+        <a class="nav-link" routerLink="/products/new" routerLinkActive="active">
+          <i class="bi bi-plus-circle me-1"></i>Nouveau produit
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>

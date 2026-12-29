@@ -1,0 +1,43 @@
+<div class="row justify-content-center">
+  <div class="col-md-8 col-lg-6">
+    <h1 class="h3 mb-3">
+      @if (productId === null) { Nouveau produit } @else { Modifier le produit }
+    </h1>
+
+    @if (errorMessage) {
+      <div class="alert alert-danger" role="alert">{{ errorMessage }}</div>
+    }
+
+    <form [formGroup]="form" (ngSubmit)="save()" novalidate>
+      <div class="mb-3">
+        <label class="form-label" for="name">Nom</label>
+        <input id="name" class="form-control" formControlName="name" [class.is-invalid]="isInvalid('name')" />
+        <div class="invalid-feedback">Le nom est obligatoire.</div>
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="description">Description</label>
+        <textarea id="description" class="form-control" rows="3" formControlName="description"
+                  [class.is-invalid]="isInvalid('description')"></textarea>
+        <div class="invalid-feedback">255 caractères maximum.</div>
+      </div>
+      <div class="row">
+        <div class="col-sm-6 mb-3">
+          <label class="form-label" for="price">Prix (MAD)</label>
+          <input id="price" type="number" step="0.01" min="0.01" class="form-control" formControlName="price"
+                 [class.is-invalid]="isInvalid('price')" />
+          <div class="invalid-feedback">Le prix doit être supérieur à 0.</div>
+        </div>
+        <div class="col-sm-6 mb-3">
+          <label class="form-label" for="quantity">Quantité</label>
+          <input id="quantity" type="number" min="0" class="form-control" formControlName="quantity"
+                 [class.is-invalid]="isInvalid('quantity')" />
+          <div class="invalid-feedback">Entrez un nombre entier positif ou nul.</div>
+        </div>
+      </div>
+      <button class="btn btn-primary me-2" type="submit" [disabled]="saving || form.disabled">
+        <i class="bi bi-check-lg me-1"></i>Enregistrer
+      </button>
+      <a class="btn btn-outline-secondary" routerLink="/products">Annuler</a>
+    </form>
+  </div>
+</div>

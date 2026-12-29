@@ -1,0 +1,67 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Produits</h1>
+  <a class="btn btn-primary" routerLink="/products/new"><i class="bi bi-plus-lg me-1"></i>Ajouter</a>
+</div>
+
+<div class="input-group mb-3">
+  <span class="input-group-text"><i class="bi bi-search"></i></span>
+  <input class="form-control" type="search" placeholder="Rechercher par nom"
+         aria-label="Rechercher par nom" [(ngModel)]="keyword" />
+</div>
+
+@if (errorMessage) {
+  <div class="alert alert-danger d-flex justify-content-between align-items-center" role="alert">
+    <span>{{ errorMessage }}</span>
+    <button class="btn btn-sm btn-outline-danger ms-3" (click)="loadProducts()">Réessayer</button>
+  </div>
+}
+
+@if (loading) {
+  <div class="text-center py-5">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Chargement…</span>
+    </div>
+  </div>
+} @else if (products.length > 0) {
+  <div class="table-responsive">
+    <table class="table table-hover align-middle">
+      <thead>
+        <tr>
+          <th>Nom</th>
+          <th>Description</th>
+          <th class="text-end">Prix</th>
+          <th class="text-end">Stock</th>
+          <th class="text-end">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (p of filteredProducts; track p.id) {
+          <tr>
+            <td>{{ p.name }}</td>
+            <td>{{ p.description }}</td>
+            <td class="text-end text-nowrap">{{ p.price | currency: 'MAD' : 'code' }}</td>
+            <td class="text-end">
+              @if (p.quantity > 0) {
+                {{ p.quantity }}
+              } @else {
+                <span class="badge text-bg-danger">Rupture</span>
+              }
+            </td>
+            <td class="text-end text-nowrap">
+              <a class="btn btn-sm btn-outline-secondary me-1" [routerLink]="['/products/edit', p.id]"
+                 [attr.aria-label]="'Modifier ' + p.name"><i class="bi bi-pencil"></i></a>
+              <button class="btn btn-sm btn-outline-danger" (click)="deleteProduct(p)"
+                      [attr.aria-label]="'Supprimer ' + p.name"><i class="bi bi-trash"></i></button>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="5" class="text-center text-secondary py-4">Aucun produit ne correspond à la recherche.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+} @else if (!errorMessage) {
+  <p class="text-secondary">Le catalogue est vide. Ajoutez un premier produit.</p>
+}
